@@ -22,6 +22,15 @@
 %global        __strip /bin/true
 %global        __brp_ldconfig %{nil}
 
+%define nv_serie_provide_conflict(s:) \
+Conflicts:       xorg-x11-drv-nvidia-470xx%{-s*} > %{?epoch}:%{version} \
+Provides:        xorg-x11-drv-nvidia-470xx%{-s*} = %{?epoch}:%{version} \
+Obsoletes:       xorg-x11-drv-nvidia-470xx%{-s*} < %{?epoch}:%{version} \
+Conflicts:       xorg-x11-drv-nvidia-340xx%{-s*} \
+Conflicts:       xorg-x11-drv-nvidia-390xx%{-s*} \
+Conflicts:       xorg-x11-drv-nvidia-580xx%{-s*} \
+Conflicts:       xorg-x11-drv-nvidia%{-s*}
+
 Name:            xorg-x11-drv-%{_nvidia_serie}
 Epoch:           3
 Version:         470.256.02
@@ -75,9 +84,8 @@ Requires:        %{name}-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 
 Obsoletes:       %{_nvidia_serie}-kmod < %{?epoch}:%{version}
 Provides:        %{_nvidia_serie}-kmod-common = %{?epoch}:%{version}
-Conflicts:       xorg-x11-drv-nvidia-340xx
-Conflicts:       xorg-x11-drv-nvidia-390xx
-Conflicts:       xorg-x11-drv-nvidia
+Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
+%{nv_serie_provide_conflict}
 
 %global         __provides_exclude ^(lib.*GL.*\\.so.*)$
 %global         __requires_exclude ^libnvidia-vulkan-producer.so|^libglxserver_nvidia.so|^(lib.*GL.*\\.so.*)$
@@ -115,6 +123,7 @@ Provides:        nvidia-driver-devel = %{?epoch}:%{version}-100
 Provides:        nvidia-driver-devel%{?_isa} = %{?epoch}:%{version}-100
 Provides:        nvidia-drivers-devel = %{?epoch}:%{version}-100
 Provides:        nvidia-drivers-devel%{?_isa} = %{?epoch}:%{version}-100
+%{nv_serie_provide_conflict -s -devel}
 
 %description devel
 This package provides the development files of the %{name} package.
@@ -135,10 +144,6 @@ Requires:        nvidia-modprobe%{?_isa} >= %{?epoch}:%{version}
 %endif
 Requires:        opencl-filesystem
 
-Conflicts:       xorg-x11-drv-nvidia-340xx-cuda
-Conflicts:       xorg-x11-drv-nvidia-390xx-cuda
-Conflicts:       xorg-x11-drv-nvidia-cuda
-
 #Don't put an epoch here
 Provides:        cuda-drivers-470 = %{version}
 Provides:        cuda-drivers = %{version}.100
@@ -148,6 +153,7 @@ Provides:        nvidia-driver = %{?epoch}:%{version}-100
 Provides:        nvidia-driver%{?_isa} = %{?epoch}:%{version}-100
 Provides:        nvidia-drivers = %{?epoch}:%{version}-100
 Provides:        nvidia-drivers%{?_isa} = %{?epoch}:%{version}-100
+%{nv_serie_provide_conflict -s -cuda}
 
 %description cuda
 This package provides the CUDA driver.
@@ -160,6 +166,7 @@ Requires:        libOpenCL.so.1()(64bit)
 %else
 Requires:        libOpenCL.so.1
 %endif
+%{nv_serie_provide_conflict -s -cuda-libs}
 
 %description cuda-libs
 This package provides the CUDA driver libraries.
@@ -192,6 +199,7 @@ Requires:        egl-wayland >= 1.0.0
 Requires:        mesa-libEGL%{?_isa} >= 13.0.3-3
 Requires:        mesa-libGL%{?_isa} >= 13.0.3-3
 Requires:        mesa-libGLES%{?_isa} >= 13.0.3-3
+%{nv_serie_provide_conflict -s -libs}
 
 
 %description libs
