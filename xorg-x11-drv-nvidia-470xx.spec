@@ -34,7 +34,7 @@ Conflicts:       xorg-x11-drv-nvidia%{-s*}
 Name:            xorg-x11-drv-%{_nvidia_serie}
 Epoch:           3
 Version:         470.256.02
-Release:         6%{?dist}
+Release:         7%{?dist}
 Summary:         NVIDIA's 470xx series proprietary display driver for NVIDIA graphic cards
 
 License:         Redistributable, no modification permitted
@@ -92,20 +92,19 @@ Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
 
 
 %description
-This package provides the most recent legacy NVIDIA display driver which allows
-for hardware accelerated rendering with the following NVIDIA chipsets:
+This package provides a legacy NVIDIA display driver for Kepler-based
+GPUs, which allows for hardware accelerated rendering with the following
+NVIDIA chipsets:
 
 - GeForce 600(M) series
 - GeForce 700(M) series
 - GeForce 800M series
-- GeForce 900(M) series
-- GeForce 1000(M) series
-- GeForce 1600(M) series
-- GeForce 2000(M) series
-- GeForce 3000(M) series
 
-For the full product support list, please consult the release notes
+For the full product support list, please consult the release notes:
 https://download.nvidia.com/XFree86/Linux-x86_64/%{version}/README/index.html
+
+This driver has limited Wayland support. Known issues include incorrect
+rendering of text labels in GTK applications (see RPM Fusion Bug #6941).
 
 Please use the following documentation:
 https://rpmfusion.org/Howto/NVIDIA
@@ -589,6 +588,9 @@ fi ||:
 %endif
 
 %changelog
+* Wed Dec 09 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-7
+- (#7616) Update package description and add a note about Wayland limitations.
+
 * Thu Dec 03 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-6
 - Fix the link for the full product support list
 - Run grub2-mkconfig on EL8
