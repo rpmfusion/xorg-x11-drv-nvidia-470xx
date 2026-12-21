@@ -79,9 +79,9 @@ BuildRequires:    systemd
 Requires:         nvidia-xconfig%{?_isa} >= %{?epoch}:%{version}
 %endif
 
-Requires:        %{_nvidia_serie}-kmod >= %{?epoch}:%{version}
 Requires:        %{name}-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 
+Requires:        %{_nvidia_serie}-kmod >= %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-kmod < %{?epoch}:%{version}
 Provides:        %{_nvidia_serie}-kmod-common = %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
@@ -92,7 +92,7 @@ Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
 
 
 %description
-This package provides a legacy NVIDIA display driver for Kepler-based
+This package provides a legacy NVIDIA display driver primarily for Kepler-based
 GPUs, which allows for hardware accelerated rendering with the following
 NVIDIA chipsets:
 
